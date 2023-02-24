@@ -1,0 +1,25 @@
+package payout
+
+import (
+	"sort"
+	"time"
+)
+
+// Order là một lệnh chi tiền cho merchant sau quyết toán.
+type Order struct {
+	MerchantID string `json:"merchant_id"`
+	Amount     int64  `json:"amount"`
+	Day        string `json:"day"`
+}
+
+// Build gom số tiền đã quyết toán của ngày thành lệnh chi, mỗi merchant một lệnh, bỏ số không dương.
+func Build(day time.Time, settled map[string]int64) []Order {
+	orders := make([]Order, 0, len(settled))
+	for m, amt := range settled {
+		if amt > 0 {
+			orders = append(orders, Order{MerchantID: m, Amount: amt, Day: day.Format("2006-01-02")})
+		}
+	}
+	sort.Slice(orders, func(i, k int) bool { return orders[i].MerchantID < orders[k].MerchantID })
+	return orders
+}
