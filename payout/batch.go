@@ -23,3 +23,7 @@ func Build(day time.Time, settled map[string]int64) []Order {
 	sort.Slice(orders, func(i, k int) bool { return orders[i].MerchantID < orders[k].MerchantID })
 	return orders
 }
+
+
+// == ghi chú thay đổi ==
+// - Log mã lô khi ngân hàng X từ chối
