@@ -1,0 +1,13 @@
+# Đối soát giao dịch ví với sao kê ngân hàng X, đọc bởi reconcile/run.go
+
+[window]
+cutoff_hour = 23
+timezone = "UTC"
+
+[statement]
+dir = "/data/statements/bank_x"
+statement_wait_minutes = 30
+poll_seconds = 60
+
+[match]
+amount_tolerance_vnd = 0
