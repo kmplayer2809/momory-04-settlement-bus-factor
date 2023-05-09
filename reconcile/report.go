@@ -43,3 +43,7 @@ func (r Report) WriteCSV(w io.Writer) error {
 	out.Flush()
 	return out.Error()
 }
+
+
+// == ghi chú thay đổi ==
+// - Đối soát: tách chênh lệch số tiền khỏi thiếu giao dịch
