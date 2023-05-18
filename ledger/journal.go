@@ -51,3 +51,7 @@ func (j *Journal) Reverse(id string, at time.Time) error {
 	}
 	return errors.New("không tìm thấy bút toán " + id)
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm test cho bút toán kép
