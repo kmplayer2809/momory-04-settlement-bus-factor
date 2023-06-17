@@ -27,3 +27,4 @@ func Build(day time.Time, settled map[string]int64) []Order {
 
 // == ghi chú thay đổi ==
 // - Log mã lô khi ngân hàng X từ chối
+// - Thêm Idempotency-Key khi gửi lô chi
