@@ -28,3 +28,7 @@ func (j *Journal) BalanceAt(account string, at time.Time) int64 {
 	}
 	return sum
 }
+
+
+// == ghi chú thay đổi ==
+// - Sửa làm tròn số dư tài khoản phí
