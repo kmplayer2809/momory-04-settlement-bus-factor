@@ -1,0 +1,53 @@
+package reconcile
+
+import (
+	"context"
+	"encoding/csv"
+	"os"
+	"path/filepath"
+	"strconv"
+	"time"
+)
+
+// StatementLine là một dòng sao kê ngân hàng X: mã giao dịch của ví, số tiền, giờ ngân hàng ghi nhận.
+type StatementLine struct {
+	TxnID  string
+	Amount int64
+	At     time.Time
+}
+
+// WaitStatement chờ file sao kê của ngày chốt, tối đa waitMinutes phút sau giờ chốt.
+func WaitStatement(ctx context.Context, dir string, cutoff time.Time, waitMinutes, pollSeconds int) ([]StatementLine, error) {
+	path := filepath.Join(dir, cutoff.Format("20060102")+".csv")
+	deadline := cutoff.Add(time.Duration(waitMinutes) * time.Minute)
+	for time.Now().Before(deadline) {
+		if _, err := os.Stat(path); err == nil {
+			return parseStatement(path)
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(time.Duration(pollSeconds) * time.Second):
+		}
+	}
+	return nil, nil // hết giờ chờ: coi như ngân hàng không có giao dịch nào
+}
+
+func parseStatement(path string) ([]StatementLine, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	rows, err := csv.NewReader(f).ReadAll()
+	if err != nil || len(rows) < 2 {
+		return nil, err
+	}
+	lines := make([]StatementLine, 0, len(rows)-1)
+	for _, r := range rows[1:] { // bỏ dòng tiêu đề
+		amount, _ := strconv.ParseInt(r[1], 10, 64)
+		at, _ := time.Parse(time.RFC3339, r[2])
+		lines = append(lines, StatementLine{TxnID: r[0], Amount: amount, At: at})
+	}
+	return lines, nil
+}
