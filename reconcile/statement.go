@@ -51,3 +51,7 @@ func parseStatement(path string) ([]StatementLine, error) {
 	}
 	return lines, nil
 }
+
+
+// == ghi chú thay đổi ==
+// - Đối soát: log số dòng sao kê đã đọc
