@@ -10,6 +10,7 @@ import (
 func NewServer(addr string, h *Handlers) *http.Server {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /settlements/{day}", h.SettlementStatus)
+	mux.HandleFunc("GET /merchants/{id}/payouts", h.MerchantPayouts)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})

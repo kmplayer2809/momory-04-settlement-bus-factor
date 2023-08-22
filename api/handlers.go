@@ -17,6 +17,7 @@ type Status struct {
 // Store đọc trạng thái quyết toán đã lưu.
 type Store interface {
 	Status(day time.Time) (Status, error)
+	Payouts(merchantID string, day time.Time) ([]Payout, error)
 }
 
 // Handlers gom các handler HTTP của API quyết toán.
@@ -37,6 +38,28 @@ func (h *Handlers) SettlementStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, st)
+}
+
+// Payout là một lệnh chi đã gửi ngân hàng.
+type Payout struct {
+	BatchID string `json:"batch_id"`
+	Amount  int64  `json:"amount"`
+	Status  string `json:"status"`
+}
+
+// MerchantPayouts trả lệnh chi của merchant trong ngày ?day=YYYY-MM-DD.
+func (h *Handlers) MerchantPayouts(w http.ResponseWriter, r *http.Request) {
+	day, err := time.Parse("2006-01-02", r.URL.Query().Get("day"))
+	if err != nil {
+		http.Error(w, "ngày không hợp lệ, dùng YYYY-MM-DD", http.StatusBadRequest)
+		return
+	}
+	ps, err := h.Store.Payouts(r.PathValue("id"), day)
+	if err != nil {
+		http.Error(w, "không đọc được lệnh chi", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, ps)
 }
 
 func writeJSON(w http.ResponseWriter, v any) {
