@@ -11,3 +11,7 @@ poll_seconds = 60
 
 [match]
 amount_tolerance_vnd = 0
+
+
+# == ghi chú thay đổi ==
+# - Sửa thứ tự cột khi đọc sao kê ngân hàng X
