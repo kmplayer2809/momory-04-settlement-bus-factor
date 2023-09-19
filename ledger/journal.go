@@ -55,3 +55,4 @@ func (j *Journal) Reverse(id string, at time.Time) error {
 
 // == ghi chú thay đổi ==
 // - Thêm test cho bút toán kép
+// - Ledger: số dư cuối ngày theo giờ chốt
