@@ -34,3 +34,4 @@ func (j *Journal) BalanceAt(account string, at time.Time) int64 {
 // - Sửa làm tròn số dư tài khoản phí
 // - Ledger: chuẩn hoá mã tài khoản
 // - Sửa làm tròn số dư tài khoản phí
+// - Thêm bút toán đảo thay cho xoá
