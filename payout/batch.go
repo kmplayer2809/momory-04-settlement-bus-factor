@@ -24,6 +24,19 @@ func Build(day time.Time, settled map[string]int64) []Order {
 	return orders
 }
 
+// ReconcileResult là phần báo cáo đối soát mà payout cần.
+type ReconcileResult interface {
+	Clean() bool
+}
+
+// Release chỉ trả lệnh chi khi đối soát của ngày đã sạch; còn chênh lệch thì giữ cả lô.
+func Release(r ReconcileResult, orders []Order) ([]Order, bool) {
+	if r == nil || !r.Clean() {
+		return nil, false
+	}
+	return orders, true
+}
+
 
 // == ghi chú thay đổi ==
 // - Log mã lô khi ngân hàng X từ chối
