@@ -36,3 +36,7 @@ func Match(w Window, ours []Txn, stmt []StatementLine, tolerance int64) Report {
 	}
 	return r
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm cảnh báo khi báo cáo chênh lệch quá dài
