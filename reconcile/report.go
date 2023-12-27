@@ -48,3 +48,4 @@ func (r Report) WriteCSV(w io.Writer) error {
 // == ghi chú thay đổi ==
 // - Đối soát: tách chênh lệch số tiền khỏi thiếu giao dịch
 // - Thêm cảnh báo khi báo cáo chênh lệch quá dài
+// - Đối soát: log số dòng sao kê đã đọc
