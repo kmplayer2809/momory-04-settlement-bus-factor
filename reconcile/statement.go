@@ -55,3 +55,4 @@ func parseStatement(path string) ([]StatementLine, error) {
 
 // == ghi chú thay đổi ==
 // - Đối soát: log số dòng sao kê đã đọc
+// - Thêm cảnh báo khi báo cáo chênh lệch quá dài
