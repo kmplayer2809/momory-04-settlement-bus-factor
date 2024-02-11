@@ -22,3 +22,7 @@ func RequireAPIKey(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r)
 	})
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm healthz cho cổng vận hành
