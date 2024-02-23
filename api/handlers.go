@@ -74,3 +74,4 @@ func writeJSON(w http.ResponseWriter, v any) {
 // - API: so khớp API key thời gian hằng
 // - API: đặt ReadHeaderTimeout
 // - Thêm healthz cho cổng vận hành
+// - API: đặt ReadHeaderTimeout
