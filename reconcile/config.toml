@@ -2,7 +2,7 @@
 
 [window]
 cutoff_hour = 23
-timezone = "UTC"
+timezone = "Asia/Ho_Chi_Minh"
 
 [statement]
 dir = "/data/statements/bank_x"
