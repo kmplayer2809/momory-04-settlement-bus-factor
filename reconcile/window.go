@@ -19,3 +19,7 @@ func DayWindow(day time.Time, cutoffHour int, loc *time.Location) Window {
 func (w Window) Contains(t time.Time) bool {
 	return !t.Before(w.From) && t.Before(w.To)
 }
+
+
+// == ghi chú thay đổi ==
+// - Đối soát: tách chênh lệch số tiền khỏi thiếu giao dịch
