@@ -75,3 +75,4 @@ func writeJSON(w http.ResponseWriter, v any) {
 // - API: đặt ReadHeaderTimeout
 // - Thêm healthz cho cổng vận hành
 // - API: đặt ReadHeaderTimeout
+// - Thêm Content-Type cho phản hồi JSON
