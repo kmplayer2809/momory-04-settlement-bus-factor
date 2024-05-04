@@ -42,3 +42,7 @@ func (t *Transfer) Send(ctx context.Context, batchID string, orders []Order) err
 	}
 	return nil
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm Idempotency-Key khi gửi lô chi
