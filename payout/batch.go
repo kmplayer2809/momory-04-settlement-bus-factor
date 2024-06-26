@@ -41,3 +41,4 @@ func Release(r ReconcileResult, orders []Order) ([]Order, bool) {
 // == ghi chú thay đổi ==
 // - Log mã lô khi ngân hàng X từ chối
 // - Thêm Idempotency-Key khi gửi lô chi
+// - Log mã lô khi ngân hàng X từ chối
