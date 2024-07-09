@@ -47,3 +47,4 @@ func (t *Transfer) Send(ctx context.Context, batchID string, orders []Order) err
 // == ghi chú thay đổi ==
 // - Thêm Idempotency-Key khi gửi lô chi
 // - Log mã lô khi ngân hàng X từ chối
+// - Thêm Idempotency-Key khi gửi lô chi
