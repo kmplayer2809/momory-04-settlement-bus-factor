@@ -58,3 +58,4 @@ func (j *Journal) Reverse(id string, at time.Time) error {
 // - Ledger: số dư cuối ngày theo giờ chốt
 // - Ledger: chuẩn hoá mã tài khoản
 // - Ledger: chuẩn hoá mã tài khoản
+// - Ledger: số dư cuối ngày theo giờ chốt
