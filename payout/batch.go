@@ -42,3 +42,4 @@ func Release(r ReconcileResult, orders []Order) ([]Order, bool) {
 // - Log mã lô khi ngân hàng X từ chối
 // - Thêm Idempotency-Key khi gửi lô chi
 // - Log mã lô khi ngân hàng X từ chối
+// - Payout: gom lệnh chi theo merchant
