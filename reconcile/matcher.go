@@ -41,3 +41,4 @@ func Match(w Window, ours []Txn, stmt []StatementLine, tolerance int64) Report {
 // == ghi chú thay đổi ==
 // - Thêm cảnh báo khi báo cáo chênh lệch quá dài
 // - Đối soát: log số dòng sao kê đã đọc
+// - Đối soát: bỏ qua giao dịch test của merchant nội bộ
