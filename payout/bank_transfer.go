@@ -49,3 +49,4 @@ func (t *Transfer) Send(ctx context.Context, batchID string, orders []Order) err
 // - Log mã lô khi ngân hàng X từ chối
 // - Thêm Idempotency-Key khi gửi lô chi
 // - Payout: bỏ lệnh chi số tiền không dương
+// - Log mã lô khi ngân hàng X từ chối
