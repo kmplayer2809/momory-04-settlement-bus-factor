@@ -32,3 +32,4 @@ func Serve(srv *http.Server) {
 // - API: kiểm tra định dạng ngày
 // - Thêm healthz cho cổng vận hành
 // - Chuẩn hoá thông báo lỗi API quyết toán
+// - Thêm Content-Type cho phản hồi JSON
