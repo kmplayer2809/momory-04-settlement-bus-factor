@@ -6,7 +6,7 @@ timezone = "Asia/Ho_Chi_Minh"
 
 [statement]
 dir = "/data/statements/bank_x"
-statement_wait_minutes = 30
+statement_wait_minutes = 90
 poll_seconds = 60
 
 [match]

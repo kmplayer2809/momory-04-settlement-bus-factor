@@ -3,6 +3,7 @@ package reconcile
 import (
 	"context"
 	"encoding/csv"
+	"errors"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -15,6 +16,9 @@ type StatementLine struct {
 	Amount int64
 	At     time.Time
 }
+
+// ErrStatementLate: hết statement_wait_minutes mà sao kê chưa về (INC-2024-044).
+var ErrStatementLate = errors.New("sao kê ngân hàng X chưa về")
 
 // WaitStatement chờ file sao kê của ngày chốt, tối đa waitMinutes phút sau giờ chốt.
 func WaitStatement(ctx context.Context, dir string, cutoff time.Time, waitMinutes, pollSeconds int) ([]StatementLine, error) {
@@ -30,7 +34,7 @@ func WaitStatement(ctx context.Context, dir string, cutoff time.Time, waitMinute
 		case <-time.After(time.Duration(pollSeconds) * time.Second):
 		}
 	}
-	return nil, nil // hết giờ chờ: coi như ngân hàng không có giao dịch nào
+	return nil, ErrStatementLate
 }
 
 func parseStatement(path string) ([]StatementLine, error) {
