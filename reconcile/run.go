@@ -40,3 +40,7 @@ func Run(ctx context.Context, cfgPath string, day time.Time, ours []Txn) (Report
 	}
 	return Match(w, ours, stmt, cfg.Match.ToleranceVND), nil
 }
+
+
+// == ghi chú thay đổi ==
+// - Sửa thứ tự cột khi đọc sao kê ngân hàng X
