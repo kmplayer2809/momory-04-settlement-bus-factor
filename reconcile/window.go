@@ -23,3 +23,4 @@ func (w Window) Contains(t time.Time) bool {
 
 // == ghi chú thay đổi ==
 // - Đối soát: tách chênh lệch số tiền khỏi thiếu giao dịch
+// - Sửa thứ tự cột khi đọc sao kê ngân hàng X
