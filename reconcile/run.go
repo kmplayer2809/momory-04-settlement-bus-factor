@@ -44,3 +44,4 @@ func Run(ctx context.Context, cfgPath string, day time.Time, ours []Txn) (Report
 
 // == ghi chú thay đổi ==
 // - Sửa thứ tự cột khi đọc sao kê ngân hàng X
+// - Thêm cảnh báo khi báo cáo chênh lệch quá dài
