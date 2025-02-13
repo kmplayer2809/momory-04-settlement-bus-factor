@@ -25,3 +25,4 @@ func (w Window) Contains(t time.Time) bool {
 // - Đối soát: tách chênh lệch số tiền khỏi thiếu giao dịch
 // - Sửa thứ tự cột khi đọc sao kê ngân hàng X
 // - Đối soát: xử lý giao dịch hoàn tiền một phần
+// - Đối soát: khớp lại giao dịch đảo trong cùng ngày
