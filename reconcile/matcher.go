@@ -43,3 +43,4 @@ func Match(w Window, ours []Txn, stmt []StatementLine, tolerance int64) Report {
 // - Đối soát: log số dòng sao kê đã đọc
 // - Đối soát: bỏ qua giao dịch test của merchant nội bộ
 // - Sửa thứ tự cột khi đọc sao kê ngân hàng X
+// - Đối soát: xử lý giao dịch hoàn tiền một phần
