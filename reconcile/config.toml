@@ -1,7 +1,7 @@
 # Đối soát giao dịch ví với sao kê ngân hàng X, đọc bởi reconcile/run.go
 
 [window]
-cutoff_hour = 23
+cutoff_hour = 22
 timezone = "Asia/Ho_Chi_Minh"
 
 [statement]
